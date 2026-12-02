@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+map=()
+
+while read -r id; do
+    ((map[id]++))
+done
+
+
+rev=()
+for id in "${!map[@]}"; do
+    count="${map[id]}"
+#    echo "$count"
+    rev[count]+="$id"
+done
+
+declare -p rev
+
+
+
