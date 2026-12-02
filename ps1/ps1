@@ -4,16 +4,27 @@ map=()
 while read -r id; do
     ((map[id]++))
 done
+declare -p map
 
 
 rev=()
 for id in "${!map[@]}"; do
     count="${map[id]}"
 #    echo "$count"
-    rev[count]+="$id"
+    rev[count]="$id"
 done
+last=("${rev[@]: -3}")
+values=("${last[@]}")
 
-declare -p rev
+
+num1="${values[0]}" 
+num2="${values[1]}"
+num3="${values[2]}"
+
+
+product=$((num1 * num2 * num3))
+
+declare -p product
 
 
 
